@@ -49,7 +49,7 @@ export const INITIAL_PRODUCTS = [
         id: 'f-hs-10',
         name: 'Coniglio',
         family: 'Floral-Blanca',
-        stock: true,
+        stock: false,
         notes: 'Notas de flor de azahar, rosa suave, lavanda y un fondo de almizcle limpio.'
       },
       {
