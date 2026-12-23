@@ -146,6 +146,7 @@ export default function Catalog({ products, onAddToCart }) {
       color: selectedColor,
       volume: product.volume,
       price: product.price,
+      offerPrice: product.offerPrice,
       discountPercent: Number(product.discountPercent) || 0,
       wholesalePrice: product.wholesalePrice,
       wholesaleMinQty: product.wholesaleMinQty,
@@ -247,10 +248,22 @@ export default function Catalog({ products, onAddToCart }) {
             const selectedColorName = productSelection.colorName || product.colorOptions?.[0] || '';
 
             const discountPercent = Number(product.discountPercent) || 0;
-            const hasDiscount = discountPercent > 0;
-            const finalPrice = hasDiscount
-              ? Math.round(product.price * (1 - discountPercent / 100))
-              : product.price;
+            const hasExplicitOffer =
+              typeof product.offerPrice === 'number' &&
+              product.offerPrice > 0 &&
+              product.offerPrice < product.price;
+            const hasDiscount = hasExplicitOffer || discountPercent > 0;
+            const finalPrice = hasExplicitOffer
+              ? product.offerPrice
+              : discountPercent > 0
+                ? Math.round(product.price * (1 - discountPercent / 100))
+                : product.price;
+            const displayDiscountPercent =
+              discountPercent > 0
+                ? discountPercent
+                : hasExplicitOffer
+                  ? Math.round((1 - product.offerPrice / product.price) * 100)
+                  : 0;
 
             return (
               <div key={product.id} className="col-12 col-md-6 col-lg-4">
@@ -266,7 +279,7 @@ export default function Catalog({ products, onAddToCart }) {
                     />
                     {hasDiscount && (
                       <div className="position-absolute top-0 start-0 m-3" style={{ zIndex: 4 }}>
-                        <span className="badge-offer">{discountPercent}% OFF</span>
+                        <span className="badge-offer">{displayDiscountPercent}% OFF</span>
                       </div>
                     )}
                     <div className="position-absolute top-0 end-0 m-3" style={{ zIndex: 4 }}>

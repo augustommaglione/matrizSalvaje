@@ -12,7 +12,10 @@ const FRAGRANCES = [
   'Jazmín',
   'Lavanda',
   'Chicle',
-  'Naranja & Pimienta'
+  'Naranja & Pimienta',
+  'Flores Blancas',
+  'Herbario de Rosas',
+  'Té Verde y Pepino'
 ];
 
 export default function Hero() {

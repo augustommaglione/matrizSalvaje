@@ -89,11 +89,19 @@ export default function CartDrawer({
   };
 
   const getOfferPrice = (item) => {
+    const meta = getMeta(item);
+    const regularPrice = getRegularPrice(item);
+    const explicitOffer = item.offerPrice ?? meta?.offerPrice;
+    if (typeof explicitOffer === 'number' && explicitOffer > 0 && explicitOffer < regularPrice) {
+      return explicitOffer;
+    }
     const discount = getDiscountPercent(item);
     return discount > 0
-      ? Math.round(getRegularPrice(item) * (1 - discount / 100))
-      : getRegularPrice(item);
+      ? Math.round(regularPrice * (1 - discount / 100))
+      : regularPrice;
   };
+
+  const hasOffer = (item) => getOfferPrice(item) < getRegularPrice(item);
 
   // The wholesale rule always uses the product's base price/threshold and
   // wholesale price, never the promotional price.
@@ -142,7 +150,7 @@ export default function CartDrawer({
       const itemSubtotal = formatPrice(unitPrice * item.quantity);
       const wholesaleApplied = isWholesaleApplied(item);
       const discountPercent = getDiscountPercent(item);
-      const offerApplied = !wholesaleApplied && discountPercent > 0;
+      const offerApplied = !wholesaleApplied && hasOffer(item);
 
       message += `${index + 1}. *${item.quantity}x ${getDisplayName(item)}* (${item.volume})\n`;
       message += `   ↳ Fragancia: _${item.fragrance.name}_\n`;
@@ -154,7 +162,10 @@ export default function CartDrawer({
       if (wholesaleApplied) {
         priceLine += ` (precio mayorista)`;
       } else if (offerApplied) {
-        priceLine += ` (${discountPercent}% OFF, antes ${formatPrice(getRegularPrice(item))})`;
+        priceLine +=
+          discountPercent > 0
+            ? ` (${discountPercent}% OFF, antes ${formatPrice(getRegularPrice(item))})`
+            : ` (oferta, antes ${formatPrice(getRegularPrice(item))})`;
       }
       message += `${priceLine}\n`;
       message += `   ↳ Subtotal: ${itemSubtotal}\n\n`;
@@ -244,10 +255,10 @@ export default function CartDrawer({
                         <span className="text-muted fw-normal ms-1" style={{ fontSize: '0.68rem' }}>
                           (precio mayorista)
                         </span>
-                      ) : getDiscountPercent(item) > 0 ? (
+                      ) : hasOffer(item) ? (
                         <>
                           <span className="text-gold-dark fw-semibold ms-1" style={{ fontSize: '0.68rem' }}>
-                            {getDiscountPercent(item)}% OFF
+                            {getDiscountPercent(item) > 0 ? `${getDiscountPercent(item)}% OFF` : 'OFERTA'}
                           </span>
                           <span
                             className="text-muted text-decoration-line-through fw-normal ms-1"

@@ -35,7 +35,7 @@ export const INITIAL_PRODUCTS = [
         id: 'f-hs-1',
         name: 'Citrus',
         family: 'Cítrica',
-        stock: false,
+        stock: true,
         notes: 'Notas frescas, volátiles y chispeantes de limón, bergamota, pomelo y lima.'
       },
       {
@@ -49,7 +49,7 @@ export const INITIAL_PRODUCTS = [
         id: 'f-hs-10',
         name: 'Coniglio',
         family: 'Floral-Blanca',
-        stock: false,
+        stock: true,
         notes: 'Notas de flor de azahar, rosa suave, lavanda y un fondo de almizcle limpio.'
       },
       {
@@ -72,6 +72,48 @@ export const INITIAL_PRODUCTS = [
         family: 'Cítrica especiada',
         stock: true,
         notes: 'Notas frescas y dulces de la naranja con el toque seco,calido y picante de la pimienta.'
+      },
+      {
+        id: 'f-hs-2',
+        name: 'Hawai',
+        family: 'Fruta tropical',
+        stock: true,
+        notes: 'Notas tropicales y frescas de ananá, melón, coco y una brisa marina.'
+      },
+      {
+        id: 'f-hs-4',
+        name: 'Maderas de Oriente',
+        family: 'Amaderada Oriental',
+        stock: true,
+        notes: 'Notas profundas, secas y cálidas de sándalo, cedro, pachulí, incienso y especias exóticas.'
+      },
+      {
+        id: 'f-hs-6',
+        name: 'Mango & Maracuyá',
+        family: 'Fruta Tropical',
+        stock: true,
+        notes: 'Notas tropicales, ácidas, vibrantes y frescas del mango y del maracuyá.'
+      },
+      {
+        id: 'f-hs-13',
+        name: 'Flores Blancas',
+        family: 'Floral Blanca',
+        stock: true,
+        notes: 'Acordes luminosos y delicados de jazmín, azahar, nardo y gardenia con una estela limpia y envolvente.'
+      },
+      {
+        id: 'f-hs-14',
+        name: 'Herbario de Rosas',
+        family: 'Floral Herbal',
+        stock: true,
+        notes: 'Pétalos de rosa fresca entrelazados con tallos verdes, hojas botánicas y un fondo suave y natural.'
+      },
+      {
+        id: 'f-hs-15',
+        name: 'Té Verde y Pepino',
+        family: 'Herbal Fresca',
+        stock: true,
+        notes: 'Aroma revitalizante y acuoso de hojas de té verde recién infusionadas con la frescura crujiente del pepino.'
       }
     ]
   },
@@ -156,6 +198,7 @@ export const INITIAL_PRODUCTS = [
     volume: '10 ml',
     tagline: 'Gema aromática portatil para auto o placard',
     price: 5800,
+    offerPrice: 4900,
     discountPercent: 15,
     wholesalePrice: 3800,
     wholesaleMinQty: 10,
@@ -216,6 +259,27 @@ export const INITIAL_PRODUCTS = [
         family: 'Dulce-Frutal',
         stock: true,
         notes: 'Notas intensas de tutti-frutti, fresa/frutilla y vainillina.'
+      },
+      {
+        id: 'f-gd-2',
+        name: 'Hawai',
+        family: 'Fruta tropical',
+        stock: true,
+        notes: 'Notas tropicales y frescas de ananá, melón, coco y una brisa marina.'
+      },
+      {
+        id: 'f-gd-13',
+        name: 'Flores Blancas',
+        family: 'Floral Blanca',
+        stock: true,
+        notes: 'Acordes luminosos y delicados de jazmín, azahar, nardo y gardenia con una estela limpia y envolvente.'
+      },
+      {
+        id: 'f-gd-14',
+        name: 'Herbario de Rosas',
+        family: 'Floral Herbal',
+        stock: true,
+        notes: 'Pétalos de rosa fresca entrelazados con tallos verdes, hojas botánicas y un fondo suave y natural.'
       }
     ]
   }
